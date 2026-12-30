@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>PCM Board Prep</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+  <header>
+    <h1>PCM Board Prep</h1>
+    <div class="header-actions">
+      <button id="btn-add-custom" class="pill-button" title="Add Custom Question">+ Add</button>
+      <button id="btn-backup" class="pill-button" title="Backup / Restore">Backup</button>
+    </div>
+  </header>
+
+  <nav>
+    <div class="segmented-control">
+      <button data-view="practice" class="active">Practice</button>
+      <button data-view="sprint">Sprint</button>
+      <button data-view="vault">Vault</button>
+      <button data-view="formulas">Formulas</button>
+    </div>
+  </nav>
+
+  <main id="view-container">
+    <!-- View: Practice -->
+    <section id="view-practice" class="view-panel">
+      <div class="stats-bar">
+        <div class="stats-pill">
+          <span>Streak <b id="stat-streak">0</b></span>
+          <span>Accuracy <b id="stat-accuracy">0%</b></span>
+          <span>Solved <b id="stat-solved">0</b></span>
+        </div>
+      </div>
+
+      <div class="filter-group" id="practice-filters">
+        <button class="pill-button active" data-subject="All">All</button>
+        <button class="pill-button" data-subject="Physics">Physics</button>
+        <button class="pill-button" data-subject="Chemistry">Chemistry</button>
+        <button class="pill-button" data-subject="Mathematics">Maths</button>
+      </div>
+
+      <div class="card" id="quiz-card">
+        <div class="question-meta">
+          <span id="quiz-chapter-label">Chapter</span>
+          <span id="quiz-difficulty-label">Board</span>
+        </div>
+        <div id="quiz-question-text" class="question-text">Select a subject to start practicing.</div>
+        <div class="options-list" id="quiz-options">
+          <!-- Options injected here -->
+        </div>
+        <div id="quiz-explanation" class="explanation-box hidden"></div>
+        <div class="quiz-actions">
+          <button id="btn-vault-flag" class="secondary-btn" title="Flag to Vault">Flag</button>
+          <button id="btn-next-question" class="primary-btn">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- View: Sprint -->
+    <section id="view-sprint" class="view-panel hidden">
+      <div id="sprint-setup" class="sprint-setup">
+        <h2>Board Mock Sprint</h2>
+        <p style="color: var(--text-secondary); margin-top: 8px;">Timed practice with balanced PCM questions.</p>
+        <div class="sprint-options">
+          <button class="primary-btn" data-time="15" data-count="15">15m / 15Q</button>
+          <button class="primary-btn" data-time="30" data-count="30">30m / 30Q</button>
+          <button class="primary-btn" data-time="60" data-count="36">60m / Full</button>
+        </div>
+      </div>
+
+      <div id="sprint-active" class="hidden">
+        <div id="sprint-timer" class="timer-display tabular-nums">00:00</div>
+        <div class="jump-grid" id="sprint-jump-grid">
+          <!-- Jump dots injected here -->
+        </div>
+        <div class="card">
+          <div id="sprint-question-text" class="question-text">...</div>
+          <div class="options-list" id="sprint-options">
+            <!-- Options injected here -->
+          </div>
+          <div class="quiz-actions">
+            <button id="btn-sprint-prev" class="secondary-btn">Prev</button>
+            <button id="btn-sprint-next" class="primary-btn">Next</button>
+          </div>
+          <button id="btn-sprint-submit" class="secondary-btn" style="width: 100%; margin-top: 20px; color: var(--error);">End Sprint</button>
+        </div>
+      </div>
+
+      <div id="sprint-results" class="hidden">
+        <div class="card" style="text-align: center;">
+          <h2 id="sprint-score-text">Sprint Complete!</h2>
+          <div style="font-size: 48px; font-weight: 800; margin: 20px 0;" id="sprint-score-val">0/0</div>
+          <button id="btn-sprint-finish" class="primary-btn">Finish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- View: Vault -->
+    <section id="view-vault" class="view-panel hidden">
+      <div id="vault-content">
+        <!-- Vault cards injected here -->
+      </div>
+      <div id="vault-empty" class="vault-empty">
+        <h3>Your Vault is empty</h3>
+        <p style="margin-top: 12px;">Wrong answers and flagged questions appear here for mastery.</p>
+      </div>
+    </section>
+
+    <!-- View: Formulas -->
+    <section id="view-formulas" class="view-panel hidden">
+      <input type="text" id="formula-search" class="search-box" placeholder="Search formulas, reactions, constants...">
+      <div class="filter-group" id="formula-filters">
+        <button class="pill-button active" data-subject="All">All</button>
+        <button class="pill-button" data-subject="Physics">Physics</button>
+        <button class="pill-button" data-subject="Chemistry">Chemistry</button>
+        <button class="pill-button" data-subject="Mathematics">Maths</button>
+      </div>
+      <div id="formula-list">
+        <!-- Formulas injected here -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Add Question -->
+  <div id="modal-add" class="modal-overlay hidden">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Add Question</h2>
+        <button id="btn-modal-close" class="pill-button">Close</button>
+      </div>
+      <div class="form-field">
+        <label>Subject</label>
+        <select id="add-subject">
+          <option value="Physics">Physics</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Mathematics">Mathematics</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Chapter</label>
+        <input type="text" id="add-chapter" placeholder="e.g. Rotational Dynamics">
+      </div>
+      <div class="form-field">
+        <label>Question</label>
+        <textarea id="add-question" rows="3" placeholder="Enter question text..."></textarea>
+      </div>
+      <div class="form-field">
+        <label>Option 1 (Correct Answer)</label>
+        <input type="text" id="add-opt-0" placeholder="Correct choice">
+      </div>
+      <div class="form-field">
+        <label>Option 2</label>
+        <input type="text" id="add-opt-1" placeholder="Distractor">
+      </div>
+      <div class="form-field">
+        <label>Option 3</label>
+        <input type="text" id="add-opt-2" placeholder="Distractor">
+      </div>
+      <div class="form-field">
+        <label>Option 4</label>
+        <input type="text" id="add-opt-3" placeholder="Distractor">
+      </div>
+      <button id="btn-save-question" class="primary-btn" style="width: 100%;">Save Question</button>
+    </div>
+  </div>
+
+  <!-- Modal: Backup -->
+  <div id="modal-backup" class="modal-overlay hidden">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Backup & Recovery</h2>
+        <button id="btn-backup-close" class="pill-button">Close</button>
+      </div>
+      <div style="display: grid; gap: 16px;">
+        <button id="btn-copy-json" class="secondary-btn">Copy JSON to Clipboard</button>
+        <div class="form-field">
+          <label>Import Data (Paste JSON)</label>
+          <textarea id="import-json" rows="4" placeholder='{"version": 1, ...}'></textarea>
+        </div>
+        <button id="btn-import" class="secondary-btn">Import Data</button>
+        <hr style="border: none; border-top: 1px solid var(--border-hairline); margin: 8px 0;">
+        <button id="btn-reset-progress" class="secondary-btn" style="color: var(--error);">Reset All Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast">Message</div>
+
+  <!-- Script Loading: Classic (file:// safe) -->
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

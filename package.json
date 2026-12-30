@@ -1,0 +1,29 @@
+{
+  "name": "pcm-board-prep",
+  "version": "1.0.0",
+  "description": "PCM Board Exam Prep App for Maharashtra HSC Class 12",
+  "main": "index.js",
+  "scripts": {
+    "build": "echo 'No build step required - vanilla HTML/CSS/JS'",
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0"
+  },
+  "keywords": [
+    "pcm",
+    "board-exam",
+    "maharashtra",
+    "hsc",
+    "capacitor",
+    "android"
+  ],
+  "author": "",
+  "license": "MIT"
+}
